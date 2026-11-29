@@ -28,7 +28,7 @@ jobs:
       run: npm ci
 
     - name: Run Cypress tests
-      run: CYPRESS_baseUrl="https://hq2.asodesk.com" npm run smoke:chrome
+      run: CYPRESS_baseUrl="https://hq2.asodesk.com" npm run smoke:electron
       continue-on-error: true
 
     - name: Merge test results

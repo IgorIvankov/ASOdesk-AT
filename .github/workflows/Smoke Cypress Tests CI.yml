@@ -28,7 +28,7 @@ jobs:
       run: npm ci
 
     - name: Run Cypress tests
-      run: npm run smoke:chrome
+      run: npm run smoke:electron
       continue-on-error: true
 
     - name: Merge test results

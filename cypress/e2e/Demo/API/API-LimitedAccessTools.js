@@ -14,43 +14,45 @@ let prevMonth = dayjs().month(11) ? dayjs().format("YYYY") - 1 + dayjs().month(1
 // condition above is way to do test flexible (sensitive) if is last month in year
 let isNull;
 
-describe ('Top Charts should have limited data', function () {
+
+// DEPRECATED 
+// describe ('Top Charts should have limited data', function () {
     
-    it('top-charts free should respose 200 and not be empty', function () {
-        cy.request({
-            method: 'GET',
-            followRedirect: true, log: true, //turn off
-            url: 'api/us/top-charts/?device_type=iphone&length=20&list_type=free&start=0&store_id=3600&timestamp=' + toDaysDate,
-            headers: {
-                'accept': 'application/json',
-            },
-            response: []
-        })
-        .then((response) => {
-            expect(response.status).eq(200)
-            expect(response.body.data).not.be.empty;
-        }) 
+//     it('top-charts free should respose 200 and not be empty', function () {
+//         cy.request({
+//             method: 'GET',
+//             followRedirect: true, log: true, //turn off
+//             url: 'api/us/top-charts/?device_type=iphone&length=20&list_type=free&start=0&store_id=3600&timestamp=' + toDaysDate,
+//             headers: {
+//                 'accept': 'application/json',
+//             },
+//             response: []
+//         })
+//         .then((response) => {
+//             expect(response.status).eq(200)
+//             expect(response.body.data).not.be.empty;
+//         }) 
         
-    })
+//     })
 
-    it('top-charts paid should respose 200 and not be empty', function () {
-        cy.request({
-            method: 'GET',
-            followRedirect: true, log: true, //turn off
-            url: 'api/us/top-charts/?device_type=iphone&length=20&list_type=paid&start=0&store_id=3600&timestamp=' + toDaysDate,
-            headers: {
-                'accept': 'application/json',
-            },
-            response: []
-        })
-        .then((response) => {
-            expect(response.status).eq(200)
-            expect(response.body.data).not.be.empty;
-        }) 
+//     it('top-charts paid should respose 200 and not be empty', function () {
+//         cy.request({
+//             method: 'GET',
+//             followRedirect: true, log: true, //turn off
+//             url: 'api/us/top-charts/?device_type=iphone&length=20&list_type=paid&start=0&store_id=3600&timestamp=' + toDaysDate,
+//             headers: {
+//                 'accept': 'application/json',
+//             },
+//             response: []
+//         })
+//         .then((response) => {
+//             expect(response.status).eq(200)
+//             expect(response.body.data).not.be.empty;
+//         }) 
         
-    })
+//     })
 
-});
+// });
 
 describe('CVR Benchmark should have limited data', function () {
     

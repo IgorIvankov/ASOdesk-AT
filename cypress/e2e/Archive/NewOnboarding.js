@@ -119,40 +119,42 @@ describe("Sign up, onboarding and product tour", function () {
         cy.wait(5000)
         cy.get('button[id="gm-get-trial-basicguru aso"]').click();          
 
+        // BLOCKED BY REAL CARD DATA FIELDS  
         //Welcome on Board
-        cy.wait(5000)
-        cy.get('button[class="buttonElementNew focus:!text-white buttonElementNew--primary buttonElementNew--md rounded-4 w-full"]').click();          
+        // cy.wait(5000)
+        // cy.get('button[class="buttonElementNew focus:!text-white buttonElementNew--primary buttonElementNew--md rounded-4 w-full"]').click();          
         // //Welcome offer
         // cy.wait(5000)
         // cy.get('[data-testid="icon-cross"]').click();
     }); 
 
-    it('04 - can reset password by email', function () {
-        cy.visit('/accounts/login/');
-        command.forgotPassword(this.emailAddress)
-        cy.waitForLatestEmail(this.emailToken, 60000)
-            .then(email => {
-                const emailBody = email.html || email.text || '';
-                const resetLinkPart = new RegExp('accounts/password/reset/key/.{30}').exec(emailBody);
+    // BLOCKED BY REAL CARD DATA FIELDS  
+    // it('04 - can reset password by email', function () {
+    //     cy.visit('/accounts/login/');
+    //     command.forgotPassword(this.emailAddress)
+    //     cy.waitForLatestEmail(this.emailToken, 60000)
+    //         .then(email => {
+    //             const emailBody = email.html || email.text || '';
+    //             const resetLinkPart = new RegExp('accounts/password/reset/key/.{30}').exec(emailBody);
 
-            expect(resetLinkPart).to.exist;
+    //         expect(resetLinkPart).to.exist;
 
-            cy.visit("/" + resetLinkPart[0]);
-            cy.wait(1000);
-            command.changeForgottenPassword();
-        });
-    });
+    //         cy.visit("/" + resetLinkPart[0]);
+    //         cy.wait(1000);
+    //         command.changeForgottenPassword();
+    //     });
+    // });
 
-    it('05 - can change password in profile', function () {
-        cy.setCookie('Authorization', auth.token);
-        cy.visit('/accounts/login/');
-        command.changePassword()
-    });
+    // it('05 - can change password in profile', function () {
+    //     cy.setCookie('Authorization', auth.token);
+    //     cy.visit('/accounts/login/');
+    //     command.changePassword()
+    // });
 
-    it('06 - can delete user', function () {
-        // delete the user
-        auth.signIn(this.emailAddress);
-        command.deleteUser()
-    });
+    // it('06 - can delete user', function () {
+    //     // delete the user
+    //     auth.signIn(this.emailAddress);
+    //     command.deleteUser()
+    // });
 
 });
